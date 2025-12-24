@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Youth Mentorship Program - Experiences and Programs">
+  <title>Youth Mentorship - Experiences & Programs</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #111111;
+      --primary: #059669;
+      --muted: #666666;
+      --border: #e5e5e5;
+      --card-bg: #f8f8f8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Header */
+    .header {
+      padding: 3rem 0;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      padding: 1rem 0;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--foreground);
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 0.5rem 0;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--primary);
+    }
+
+    /* Section */
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+    }
+
+    /* Full Image Grid - Programs */
+    .full-image-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .full-image-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+      }
+    }
+
+    /* Program Image Card */
+    .program-image-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .program-image-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .program-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 3/4; /* Good for posters */
+    }
+
+    .program-info {
+      padding: 1.5rem;
+    }
+
+    .program-info h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .program-info p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .program-date {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.25rem 1rem;
+      background: var(--primary);
+      color: white;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 4px;
+    }
+
+    /* Full Image Grid - Experiences */
+    .experience-image-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .experience-image-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .experience-image-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1400px) {
+      .experience-image-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Experience Image Card */
+    .experience-image-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--card-bg);
+      transition: transform 0.3s ease;
+    }
+
+    .experience-image-card:hover {
+      transform: scale(1.02);
+    }
+
+    .experience-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 4/3; /* Good for photos */
+    }
+
+    .image-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+      padding: 1.5rem;
+      color: white;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .experience-image-card:hover .image-overlay {
+      transform: translateY(0);
+    }
+
+    .image-overlay h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .image-overlay p {
+      font-size: 0.875rem;
+      opacity: 0.9;
+    }
+
+    /* Placeholders */
+    .image-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+      color: #888;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .placeholder-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .placeholder-text {
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .placeholder-subtext {
+      font-size: 0.875rem;
+      opacity: 0.7;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 3rem 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    .footer p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .program-image-card,
+    .experience-image-card {
+      animation: fadeIn 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Loading state */
+    .loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <h1>Youth Mentorship</h1>
+      <p>Full image gallery of our programs and mentorship experiences</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <div class="nav-links">
+        <a href="#programs" class="nav-link active">Program Posters</a>
+        <a href="#experiences" class="nav-link">Experience Photos</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Programs Section -->
+  <section id="programs" class="section">
+    <div class="container">
+      <h2 class="section-title">Program Posters</h2>
+      
+      <div class="full-image-grid">
+        <!-- Program 1 -->
+        <div class="program-image-card">
+          <!-- Replace with: <img src="YOUR_POSTER_1.jpg" alt="Program Name" class="program-image"> -->
+          <div class="image-placeholder">
+            <img src="youth222.png" alt="Program Name" class="program-image">
+            <div class="placeholder-icon">📢</div>
+            <div class="placeholder-text">Program Poster 1</div>
+            <div class="placeholder-subtext">Replace with your poster image</div>
+          </div>
+          <div class="program-info">
+            <h3>Youth Leadership Summit 2024</h3>
+            <p>A comprehensive leadership development program for young aspiring leaders. Two days of workshops, networking, and skill-building.</p>
+            <span class="program-date">March 15-16, 2024</span>
+          </div>
+        </div>
+
+        <!-- Program 2 -->
+        <div class="program-image-card">
+          <!-- Replace with: <img src="YOUR_POSTER_2.jpg" alt="Program Name" class="program-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">🎯</div>
+            <div class="placeholder-text">Program Poster 2</div>
+            <div class="placeholder-subtext">Replace with your poster image</div>
+          </div>
+          <div class="program-info">
+            <h3>Career Mentorship Program</h3>
+            <p>Connect with industry professionals for personalized career guidance and skill development in this 6-week intensive program.</p>
+            <span class="program-date">Starting April 1, 2024</span>
+          </div>
+        </div>
+
+        <!-- Add more program cards as needed -->
+        <!-- Program 3 (Example) -->
+        <div class="program-image-card">
+          <!-- Replace with: <img src="YOUR_POSTER_3.jpg" alt="Program Name" class="program-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">🌟</div>
+            <div class="placeholder-text">Program Poster 3</div>
+            <div class="placeholder-subtext">Replace with your poster image</div>
+          </div>
+          <div class="program-info">
+            <h3>Summer Coding Camp</h3>
+            <p>Learn programming fundamentals and build your first web applications in this 4-week summer program for beginners.</p>
+            <span class="program-date">July 2024</span>
+          </div>
+        </div>
+
+        <!-- Program 4 (Example) -->
+        <div class="program-image-card">
+          <!-- Replace with: <img src="YOUR_POSTER_4.jpg" alt="Program Name" class="program-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">🤝</div>
+            <div class="placeholder-text">Program Poster 4</div>
+            <div class="placeholder-subtext">Replace with your poster image</div>
+          </div>
+          <div class="program-info">
+            <h3>Community Service Project</h3>
+            <p>Join our community outreach program to make a positive impact while developing leadership and teamwork skills.</p>
+            <span class="program-date">Ongoing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiences Section -->
+  <section id="experiences" class="section" style="background-color: #f8f8f8;">
+    <div class="container">
+      <h2 class="section-title">Experience Photos</h2>
+      
+      <div class="experience-image-grid">
+        <!-- Experience 1 -->
+        <div class="experience-image-card">
+          <!-- Replace with: <img src="YOUR_PHOTO_1.jpg" alt="Experience description" class="experience-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">👥</div>
+            <div class="placeholder-text">Workshop Session</div>
+          </div>
+          <div class="image-overlay">
+            <h4>Workshop Session</h4>
+            <p>Participants engaged in interactive learning</p>
+          </div>
+        </div>
+
+        <!-- Experience 2 -->
+        <div class="experience-image-card">
+          <!-- Replace with: <img src="YOUR_PHOTO_2.jpg" alt="Experience description" class="experience-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">💬</div>
+            <div class="placeholder-text">Mentor Meeting</div>
+          </div>
+          <div class="image-overlay">
+            <h4>One-on-One Guidance</h4>
+            <p>Personalized mentorship discussions</p>
+          </div>
+        </div>
+
+        <!-- Experience 3 -->
+        <div class="experience-image-card">
+          <!-- Replace with: <img src="YOUR_PHOTO_3.jpg" alt="Experience description" class="experience-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">🏆</div>
+            <div class="placeholder-text">Graduation</div>
+          </div>
+          <div class="image-overlay">
+            <h4>Program Graduation</h4>
+            <p>Celebrating accomplishments together</p>
+          </div>
+        </div>
+
+        <!-- Experience 4 -->
+        <div class="experience-image-card">
+          <!-- Replace with: <img src="YOUR_PHOTO_4.jpg" alt="Experience description" class="experience-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">🤝</div>
+            <div class="placeholder-text">Networking</div>
+          </div>
+          <div class="image-overlay">
+            <h4>Networking Event</h4>
+            <p>Building professional connections</p>
+          </div>
+        </div>
+
+        <!-- Experience 5 -->
+        <div class="experience-image-card">
+          <!-- Replace with: <img src="YOUR_PHOTO_5.jpg" alt="Experience description" class="experience-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">🎨</div>
+            <div class="placeholder-text">Creative Workshop</div>
+          </div>
+          <div class="image-overlay">
+            <h4>Creative Workshop</h4>
+            <p>Hands-on learning experience</p>
+          </div>
+        </div>
+
+        <!-- Experience 6 -->
+        <div class="experience-image-card">
+          <!-- Replace with: <img src="YOUR_PHOTO_6.jpg" alt="Experience description" class="experience-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">👨‍👩‍👧‍👦</div>
+            <div class="placeholder-text">Group Activity</div>
+          </div>
+          <div class="image-overlay">
+            <h4>Group Activity</h4>
+            <p>Team building exercises</p>
+          </div>
+        </div>
+
+        <!-- Experience 7 -->
+        <div class="experience-image-card">
+          <!-- Replace with: <img src="YOUR_PHOTO_7.jpg" alt="Experience description" class="experience-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">📚</div>
+            <div class="placeholder-text">Learning Session</div>
+          </div>
+          <div class="image-overlay">
+            <h4>Learning Session</h4>
+            <p>Educational discussions</p>
+          </div>
+        </div>
+
+        <!-- Experience 8 -->
+        <div class="experience-image-card">
+          <!-- Replace with: <img src="YOUR_PHOTO_8.jpg" alt="Experience description" class="experience-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">🎉</div>
+            <div class="placeholder-text">Celebration</div>
+          </div>
+          <div class="image-overlay">
+            <h4>Celebration Event</h4>
+            <p>Recognizing achievements</p>
+          </div>
+        </div>
+
+        <!-- Add more experience cards as needed -->
+        <!-- Experience 9 -->
+        <div class="experience-image-card">
+          <!-- Replace with: <img src="YOUR_PHOTO_9.jpg" alt="Experience description" class="experience-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">💼</div>
+            <div class="placeholder-text">Career Workshop</div>
+          </div>
+          <div class="image-overlay">
+            <h4>Career Workshop</h4>
+            <p>Professional development</p>
+          </div>
+        </div>
+
+        <!-- Experience 10 -->
+        <div class="experience-image-card">
+          <!-- Replace with: <img src="YOUR_PHOTO_10.jpg" alt="Experience description" class="experience-image"> -->
+          <div class="image-placeholder">
+            <div class="placeholder-icon">🌱</div>
+            <div class="placeholder-text">Community Service</div>
+          </div>
+          <div class="image-overlay">
+            <h4>Community Service</h4>
+            <p>Making a difference together</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Youth Mentorship Program © 2024</p>
+    </div>
+  </footer>
+
+  <script>
+    // Simple script for navigation highlighting
+    document.addEventListener('DOMContentLoaded', function() {
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('section');
+      
+      // Set active nav link on click
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const targetSection = document.querySelector(targetId);
+          
+          // Update active class
+          navLinks.forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Scroll to section
+          if (targetSection) {
+            window.scrollTo({
+              top: targetSection.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+      
+      // Update active nav link on scroll
+      window.addEventListener('scroll', function() {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 100;
+          const sectionHeight = section.clientHeight;
+          if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+            current = section.getAttribute('id');
+          }
+        });
+        
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      });
+      
+      // Lazy load images (if you add many images)
+      const imageCards = document.querySelectorAll('.program-image-card, .experience-image-card');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const card = entry.target;
+            card.style.animationDelay = '0s';
+            card.style.opacity = '1';
+          }
+        });
+      }, {
+        threshold: 0.1
+      });
+      
+      imageCards.forEach(card => {
+        observer.observe(card);
+      });
+    });
+  </script>
+</body>
+</html>
